@@ -1,3 +1,8 @@
+# Historical reference: `bu` is retired
+
+This document describes a retired workflow and must not be executed. The
+current skill uses `browse`; do not assume it can preserve a Tor context.
+
 # Onion sites in Brave's Tor window
 
 Use this workflow when the user asks to browse `.onion` sites in Brave's

@@ -7,9 +7,11 @@ Agent skill collection for [opencode](https://opencode.ai) — installable brows
 | Skill | What it does |
 | --- | --- |
 | [`acquaint`](acquaint/SKILL.md) | Read project instructions and extract actionable conventions, workflows, and constraints |
-| [`browser-use`](browser-use/SKILL.md) | Control Chromium through CDP for interactive, authenticated, and Tor browser tasks |
+| [`browser-use`](browser-use/SKILL.md) | Use browse tools for interactive and authenticated browser tasks; legacy `bu` is retired |
+| [`calendar`](calendar/SKILL.md) | Read and manage Google Calendar events, calendars, and sharing |
 | [`claude`](claude/SKILL.md) | Access Claude.ai conversations through the local `claude-cli` wrapper |
 | [`community-standards`](community-standards/SKILL.md) | Generate `README.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, and `LICENSE` for a project |
+| [`gmail`](gmail/SKILL.md) | Read and manage Gmail messages, labels, and supported settings |
 | [`grilling`](grilling/SKILL.md) | Stress-test a plan or decision by walking a design tree in rounds, one numbered frontier at a time |
 | [`improve`](improve/SKILL.md) | Audit a codebase read-only and hand off prioritized, self-contained implementation plans to another model |
 | [`jiji`](jiji/SKILL.md) | Search and vet current Jiji Nigeria listings |
@@ -18,7 +20,9 @@ Agent skill collection for [opencode](https://opencode.ai) — installable brows
 | [`pc-clean`](pc-clean/SKILL.md) | Inspect hidden home files and folders and report cautious cleanup candidates without making changes |
 | [`refactor`](refactor/SKILL.md) | Surgical, behavior-preserving code refactors: extract, rename, decompose, tighten types, apply patterns |
 | [`research`](research/SKILL.md) | Hand a question to a background agent that reads primary sources and writes cited findings into the repo |
+| [`task`](task/SKILL.md) | Read and manage Google Tasks and task lists |
 | [`teach`](teach/SKILL.md) | Teach a topic across sessions with structured learning records and practice |
+| [`trw`](trw/SKILL.md) | Plan, write, format, and verify evidence-based technical reports |
 
 ## Install
 
@@ -35,8 +39,8 @@ which path yours reads, then copy the skills you want.
 Most skills need only their Markdown and bundled references. Some include helper
 scripts or rely on local tools and authentication; each skill documents its setup.
 Never distribute local credentials (for example, Kaggle API tokens or Claude
-session cookies). The `claude` and `kaggle` credential files are intentionally
-excluded from this repository.
+session cookies). The Google, `claude`, and `kaggle` credential files are
+intentionally excluded from this repository.
 
 ## Anatomy
 
