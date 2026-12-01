@@ -250,7 +250,7 @@ for m in msgs:
   chat)
     [[ -z "$CONV" ]] && { echo "Error: Use -c <conversation-id>" >&2; exit 1; }
     [[ -z "$MSG" ]] && { echo "Error: No message" >&2; exit 1; }
-
+    
     UUID=$(python3 -c "import uuid; print(uuid.uuid4().hex[:24])")
 
     # JSON-encode the body so multi-line messages and quotes can't break it.

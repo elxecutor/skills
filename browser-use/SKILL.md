@@ -1,91 +1,35 @@
 ---
 name: browser-use
-description: "Control the user's Chromium browser through CDP for interactive web tasks, authenticated pages, JavaScript-rendered sites, automation, testing, screenshots, and requested .onion browsing in Brave's Tor window. Prefer direct HTTP fetching for public static content unless the user requests browser interaction or Tor."
+description: Browse interactive websites using the browse tools, including authenticated pages, testing, screenshots, and user handoffs.
 ---
 
 # Browser Use
 
-Direct browser control via CDP. Use `~/.agents/skills/browser-use/bu`. It installs
-its own namespaced Linux cache via UV when absent and controls the user's default
-Chromium browser through its approved remote-debugging connection. The cache is
-`$XDG_CACHE_HOME/opencode-skills/browser-use`, not a shared global tool install.
+Use the `browse` tools through `execute` for interactive browser tasks. Discover
+their exact signatures with `search` inside `execute`. The legacy `bu` launcher
+is retired and retained only for reference; do not run it or bootstrap its
+browser-harness dependencies.
 
-## When Not to Use
+For public static information, prefer a direct HTTP fetch unless the user asks
+to open a browser or the page requires interaction or rendering.
 
-A basic fetch of public information needs no browser. If a plain HTTP request can read it — a public page, an API, docs — use `curl` or your fetch tool, and leave the browser alone. Use browser-use when the task needs interaction (click, type, navigate), the user's logged-in session, JS rendering, or a bot-protected page. If a direct fetch fails or returns a shell page, then escalate to the browser.
+## Workflow
 
-When the user requests a visible browser tab or browsing over Tor, use the requested browser/session instead of substituting an HTTP probe. For `.onion` sites in Brave's native Tor window, follow [the onion/Tor workflow](references/onion-tor.md): identify the user-confirmed Tor tab and preserve its context. Do not switch to a normal browser, proxy, or different mirror without permission.
+1. Open a new tab with `tools.browse.navigate` and retain its returned tab ID.
+2. Inspect with `tools.browse.snapshot`, act using current refs, and take a
+   fresh snapshot to verify the result. Use screenshots when visual details
+   matter; use `eval` only when the other tools do not fit.
+3. Use only agent-opened tabs or tabs explicitly lent by the user. Close the
+   tabs you opened when finished.
+4. For login, MFA, captchas, or payment confirmation, use
+   `tools.browse.handoff` and wait for the user. Do not solve captchas.
+5. If no browser is connected, check `tools.browse.status` and relay its
+   `nextStep` to the user instead of retrying.
 
-## Usage
-
-```bash
-~/.agents/skills/browser-use/bu <<'PY'
-print(page_info())
-PY
-```
-
-- Invoke the skill-local `bu` wrapper. Use heredocs for multi-line commands.
-- Helpers are pre-imported.
-- For ordinary browsing, first navigation is `new_tab(url)`, not `goto_url(url)`. This default does not select an existing Brave Tor context; use [the onion/Tor workflow](references/onion-tor.md) instead for that case.
-
-## Local Chrome
-
-The first real `bu` invocation starts/reuses Browser Harness' local daemon and
-keeps its CDP connection open while Chrome displays any Allow prompt. **Wait for
-the user to click Allow; do not give up, open another connection, or run probes.**
-`--doctor` only reports health; it does not start the daemon. After a definite
-daemon crash, reload it once and retry the original command:
-
-```bash
-~/.agents/skills/browser-use/bu <<'PY'
-ensure_real_tab()
-print(page_info())
-PY
-
-# Only after a daemon crash, not while an Allow prompt is pending:
-~/.agents/skills/browser-use/bu --reload
-```
-
-Diagnostics:
-
-```bash
-~/.agents/skills/browser-use/bu --doctor
-```
-
-If the browser is not remote-debuggable, ask the user to enable it at
-`chrome://inspect/#remote-debugging`, then click Allow. An explicit `BU_CDP_WS`
-can intentionally select a remote browser endpoint.
-
-If Chrome is running but remote debugging is not enabled, open:
-
-```text
-chrome://inspect/#remote-debugging
-```
-
-Tick "Allow remote debugging for this browser instance" and click Allow if a permission popup appears. Then retry.
-
-## Page Workflow
-
-- Prefer to find elements with the accessibility tree, not screenshots: `cdp("Accessibility.getFullAXTree")["nodes"]` has every element's role, name, and `backendDOMNodeId` — filter in Python before printing (it is thousands of nodes). Coordinates: `q = cdp("DOM.getBoxModel", backendNodeId=n)["model"]["content"]; x, y = sum(q[0::2])/4, sum(q[1::2])/4` (viewport px, ready for `click_at_xy`; negative/oversized means scroll first).
-- Clicking: AX node -> box center -> `click_at_xy(x, y)` -> verify with a targeted `js(...)`/`page_info()` check.
-- Fall back to raw HTML via `js(...)` only when the AX tree lacks the element (canvas, exotic widgets); screenshot when layout or imagery matters.
-- After navigation, call `wait_for_load()`.
-- For ordinary browsing, if the current tab is stale or internal, call `ensure_real_tab()`. Do not use it to pick a Brave Tor tab: it may select a normal tab, while a new Tor tab may itself be an internal page.
-- Use `js(...)` for DOM inspection or extraction when coordinates are the wrong tool.
-- Use `watch_network()` to see network requests in a dev-tool-like table.
-- Login walls: stop and ask. Exception: use available SSO automatically when Chrome is already signed in; still stop for passwords, MFA, consent, or ambiguous account choice.
-- Raw CDP is available with `cdp("Domain.method", ...)`.
-
-## Recordings
-
-```bash
-~/.agents/skills/browser-use/bu recordings enable
-~/.agents/skills/browser-use/bu recordings disable
-~/.agents/skills/browser-use/bu recordings
-```
-
-## Gotchas
-
-- `chrome://inspect/#remote-debugging` must be enabled for local Chrome control.
-- Omnibox popups are not real work tabs.
-- CDP target order is not Chrome's visible tab-strip order.
+Do not assume the `browse` connection supports raw CDP or a particular browser
+profile. For `.onion` requests, preserve the user's requested Tor context:
+never substitute a normal browser, proxy, or mirror. If that context cannot be
+verified and used with the available tools, explain the limitation and ask the
+user to open the site themselves. The historical
+`references/onion-tor.md` describes the retired `bu` workflow and is not an
+active procedure.

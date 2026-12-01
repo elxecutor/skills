@@ -117,10 +117,11 @@ class DocumentationTests(unittest.TestCase):
             with self.subTest(example=example[:50]):
                 ast.parse(example)
 
-    def test_main_skill_links_reference_and_retains_allow_prompt(self):
+    def test_main_skill_marks_reference_as_retired(self):
         text = (SKILL / 'SKILL.md').read_text(encoding='utf-8')
         self.assertIn('references/onion-tor.md', text)
-        self.assertIn('Wait for\nthe user to click Allow', text)
+        self.assertIn('retired', text)
+        self.assertIn('tools.browse', text)
         self.assertIn('.onion', text)
         self.assertIn('Tor', text)
 
