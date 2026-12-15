@@ -11,6 +11,7 @@ Agent skill collection for [opencode](https://opencode.ai) — installable brows
 | [`calendar`](calendar/SKILL.md) | Read and manage Google Calendar events, calendars, and sharing |
 | [`claude`](claude/SKILL.md) | Access Claude.ai conversations through the local `claude-cli` wrapper |
 | [`community-standards`](community-standards/SKILL.md) | Generate `README.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, and `LICENSE` for a project |
+| [`devrelay`](devrelay/SKILL.md) | Use DevRelay for DEV research and publishing, MLH events and submissions, and agent sessions |
 | [`gmail`](gmail/SKILL.md) | Read and manage Gmail messages, labels, and supported settings |
 | [`grilling`](grilling/SKILL.md) | Stress-test a plan or decision by walking a design tree in rounds, one numbered frontier at a time |
 | [`improve`](improve/SKILL.md) | Audit a codebase read-only and hand off prioritized, self-contained implementation plans to another model |
