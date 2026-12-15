@@ -7,7 +7,6 @@ Agent skill collection for [opencode](https://opencode.ai) — installable brows
 | Skill | What it does |
 | --- | --- |
 | [`acquaint`](acquaint/SKILL.md) | Read project instructions and extract actionable conventions, workflows, and constraints |
-| [`browser-use`](browser-use/SKILL.md) | Use browse tools for interactive and authenticated browser tasks; legacy `bu` is retired |
 | [`calendar`](calendar/SKILL.md) | Read and manage Google Calendar events, calendars, and sharing |
 | [`claude`](claude/SKILL.md) | Access Claude.ai conversations through the local `claude-cli` wrapper |
 | [`community-standards`](community-standards/SKILL.md) | Generate `README.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, and `LICENSE` for a project |
