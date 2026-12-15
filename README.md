@@ -14,6 +14,8 @@ Agent skill collection for [opencode](https://opencode.ai) — installable brows
 | [`gmail`](gmail/SKILL.md) | Read and manage Gmail messages, labels, and supported settings |
 | [`grilling`](grilling/SKILL.md) | Stress-test a plan or decision by walking a design tree in rounds, one numbered frontier at a time |
 | [`improve`](improve/SKILL.md) | Audit a codebase read-only and hand off prioritized, self-contained implementation plans to another model |
+| [`lecture`](lecture/SKILL.md) | Tutor engineering coursework using lecture notes, past papers, guided problem solving, and spaced review |
+| [`milestones`](milestones/SKILL.md) | Turn a project idea or existing plan into an implementation blueprint with testable milestones |
 | [`pc-clean`](pc-clean/SKILL.md) | Inspect hidden home files and folders and report cautious cleanup candidates without making changes |
 | [`refactor`](refactor/SKILL.md) | Surgical, behavior-preserving code refactors: extract, rename, decompose, tighten types, apply patterns |
 | [`research`](research/SKILL.md) | Hand a question to a background agent that reads primary sources and writes cited findings into the repo |
