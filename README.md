@@ -14,9 +14,6 @@ Agent skill collection for [opencode](https://opencode.ai) — installable brows
 | [`gmail`](gmail/SKILL.md) | Read and manage Gmail messages, labels, and supported settings |
 | [`grilling`](grilling/SKILL.md) | Stress-test a plan or decision by walking a design tree in rounds, one numbered frontier at a time |
 | [`improve`](improve/SKILL.md) | Audit a codebase read-only and hand off prioritized, self-contained implementation plans to another model |
-| [`jiji`](jiji/SKILL.md) | Search and vet current Jiji Nigeria listings |
-| [`jumia`](jumia/SKILL.md) | Search Jumia Nigeria through its public endpoints |
-| [`kaggle`](kaggle/SKILL.md) | Run private Kaggle notebook jobs remotely and retrieve model artifacts |
 | [`pc-clean`](pc-clean/SKILL.md) | Inspect hidden home files and folders and report cautious cleanup candidates without making changes |
 | [`refactor`](refactor/SKILL.md) | Surgical, behavior-preserving code refactors: extract, rename, decompose, tighten types, apply patterns |
 | [`research`](research/SKILL.md) | Hand a question to a background agent that reads primary sources and writes cited findings into the repo |
@@ -38,8 +35,8 @@ which path yours reads, then copy the skills you want.
 
 Most skills need only their Markdown and bundled references. Some include helper
 scripts or rely on local tools and authentication; each skill documents its setup.
-Never distribute local credentials (for example, Kaggle API tokens or Claude
-session cookies). The Google, `claude`, and `kaggle` credential files are
+Never distribute local credentials (for example, Google OAuth tokens or Claude
+session cookies). The Google and `claude` credential files are
 intentionally excluded from this repository.
 
 ## Anatomy
