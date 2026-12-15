@@ -1,5 +1,5 @@
 ---
-name: Gmail
+name: gmail
 description: Read, search, send, and manage Gmail messages, labels, and supported settings using locally authorized OAuth credentials.
 ---
 

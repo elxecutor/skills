@@ -1,5 +1,5 @@
 ---
-name: Tasks
+name: tasks
 description: Read and manage Google Tasks and task lists for the user's authorized accounts. Use for @task or Google Tasks requests.
 ---
 

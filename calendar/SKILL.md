@@ -1,5 +1,5 @@
 ---
-name: Calendar
+name: calendar
 description: Read and manage Google Calendar events, calendars, and sharing for the user's authorized accounts.
 ---
 
